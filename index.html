@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Berger Paints — Dealer Pitch Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f5f5;color:#1a1a1a;min-height:100vh;}
+.wrap{padding:1rem;max-width:500px;margin:0 auto;}
+.logo-bar{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-top:.5rem;}
+.logo-pill{background:#e8000d;color:#fff;font-size:13px;font-weight:600;padding:5px 16px;border-radius:20px;}
+.logo-sub{font-size:11px;color:#666;}
+.card{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1.25rem;}
+.lock-icon{width:52px;height:52px;background:#fde8e8;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:24px;}
+.login-title{font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:6px;text-align:center;}
+.login-sub{font-size:13px;color:#666;margin-bottom:1.25rem;line-height:1.5;text-align:center;}
+.field{margin-bottom:12px;}
+.field label{font-size:13px;color:#555;display:block;margin-bottom:4px;font-weight:500;}
+.field input,.field select{width:100%;font-size:14px;padding:9px 11px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#1a1a1a;-webkit-appearance:none;appearance:none;}
+.field input:focus,.field select:focus{outline:none;border-color:#e8000d;}
+.err{font-size:12px;color:#e8000d;margin-top:6px;display:none;padding:6px 10px;background:#fff0f0;border-radius:6px;}
+.btn-red{width:100%;margin-top:.5rem;padding:12px;background:#e8000d;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;}
+.btn-outline{background:#fff;border:1px solid #ddd;color:#555;width:100%;padding:10px;border-radius:8px;font-size:13px;cursor:pointer;margin-top:8px;}
+.user-bar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:9px 13px;margin-bottom:1rem;}
+.user-name{font-size:13px;font-weight:600;color:#1a1a1a;}
+.user-info{font-size:11px;color:#888;margin-top:1px;}
+.logout-btn{font-size:12px;color:#e8000d;background:none;border:none;cursor:pointer;font-weight:500;}
+.slabel{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;margin-top:1.25rem;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-title{font-size:17px;font-weight:600;color:#1a1a1a;margin-bottom:4px;}
+.form-sub{font-size:13px;color:#666;margin-bottom:1.25rem;}
+.mode-selector{display:flex;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;margin-bottom:1.25rem;}
+.mode-btn{flex:1;padding:11px 8px;font-size:13px;font-weight:600;text-align:center;background:#f5f5f5;color:#888;cursor:pointer;border:none;line-height:1.3;}
+.mode-btn:first-child{border-right:1px solid #e0e0e0;}
+.mode-btn.active{background:#e8000d;color:#fff;}
+.dheader{background:#f9f9f9;border:1px solid #e8e8e8;border-radius:12px;padding:1rem;margin-bottom:1rem;}
+.dname{font-size:16px;font-weight:600;color:#1a1a1a;}
+.dmeta{font-size:12px;color:#888;margin-top:4px;line-height:1.7;}
+.tabs{display:flex;border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin-bottom:1rem;background:#f5f5f5;}
+.tab{flex:1;padding:9px 2px;font-size:11px;text-align:center;background:transparent;color:#888;cursor:pointer;border:none;border-right:1px solid #e0e0e0;line-height:1.3;font-weight:500;}
+.tab:last-child{border-right:none;}
+.tab.active{background:#e8000d;color:#fff;font-weight:600;}
+.pane{display:none;}
+.pane.active{display:block;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.mccard{background:#f9f9f9;border-radius:8px;padding:12px;border:1px solid #ececec;}
+.mclabel{font-size:11px;color:#888;margin-bottom:4px;font-weight:500;}
+.mcval{font-size:19px;font-weight:600;color:#1a1a1a;}
+.mcsub{font-size:11px;color:#888;margin-top:2px;}
+.potcard{border-radius:12px;border:1px solid #e8e8e8;background:#fff;padding:1rem;margin-bottom:10px;}
+.pottitle{font-size:12px;color:#888;margin-bottom:4px;font-weight:500;}
+.potval{font-size:22px;font-weight:600;color:#1a1a1a;}
+.potnote{font-size:11px;color:#888;margin-top:3px;line-height:1.5;}
+.totalcard{background:#e8000d;border-radius:12px;padding:1rem;margin-bottom:10px;}
+.totallabel{font-size:12px;color:rgba(255,255,255,.85);font-weight:500;}
+.totalval{font-size:28px;font-weight:700;color:#fff;margin-top:2px;}
+.totalnote{font-size:11px;color:rgba(255,255,255,.75);margin-top:2px;}
+.anncard{border-radius:12px;border:2px solid #e8000d;padding:1rem;margin-bottom:1rem;background:#fff;}
+.annlabel{font-size:12px;color:#e8000d;font-weight:600;}
+.annval{font-size:22px;font-weight:600;color:#1a1a1a;margin-top:2px;}
+.annnote{font-size:11px;color:#888;margin-top:2px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;margin-top:4px;}
+.tag{font-size:12px;padding:5px 11px;border-radius:20px;background:#f5f5f5;border:1px solid #e0e0e0;color:#555;font-weight:500;}
+.pain-banner{background:#fff8f8;border:1px solid #fcc;border-radius:12px;padding:1rem;margin-bottom:1rem;}
+.pain-title{font-size:13px;font-weight:600;color:#c0392b;margin-bottom:10px;}
+.pain-item{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;}
+.pain-item:last-child{margin-bottom:0;}
+.pdot{width:7px;height:7px;min-width:7px;border-radius:50%;background:#e8000d;margin-top:4px;}
+.ptext{font-size:12px;color:#555;line-height:1.6;}
+.ptext strong{color:#1a1a1a;font-weight:600;}
+.solution-banner{background:#f6fff8;border:1px solid #b2dfdb;border-radius:12px;padding:1rem;margin-bottom:1rem;}
+.solution-title{font-size:13px;font-weight:600;color:#1b6b3a;margin-bottom:10px;}
+.solution-item{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;}
+.solution-item:last-child{margin-bottom:0;}
+.sdot{width:7px;height:7px;min-width:7px;border-radius:50%;background:#27ae60;margin-top:4px;}
+.stext{font-size:12px;color:#555;line-height:1.6;}
+.stext strong{color:#1a1a1a;font-weight:600;}
+.bitem{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #f0f0f0;}
+.bitem:last-child{border-bottom:none;}
+.bicon{width:32px;height:32px;min-width:32px;border-radius:50%;background:#fde8e8;display:flex;align-items:center;justify-content:center;font-size:14px;color:#e8000d;font-weight:600;}
+.btitle{font-size:13px;font-weight:600;color:#1a1a1a;}
+.bdesc{font-size:12px;color:#666;margin-top:3px;line-height:1.55;}
+.bsrc{font-size:10px;color:#aaa;font-style:italic;margin-top:3px;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.stat-card{background:#f9f9f9;border-radius:8px;padding:13px;border:1px solid #ececec;text-align:center;}
+.stat-num{font-size:21px;font-weight:700;color:#e8000d;}
+.stat-label{font-size:11px;color:#888;margin-top:3px;line-height:1.4;font-weight:500;}
+.stat-src{font-size:10px;color:#aaa;font-style:italic;margin-top:2px;}
+.prog-item{background:#f9f9f9;border-radius:8px;padding:11px 13px;margin-bottom:8px;border:1px solid #ececec;}
+.prog-name{font-size:13px;font-weight:600;color:#1a1a1a;}
+.prog-for{font-size:11px;color:#e8000d;margin-top:1px;font-weight:500;}
+.prog-desc{font-size:12px;color:#666;margin-top:5px;line-height:1.5;}
+.bbox{background:#f9f9f9;border:1px solid #e8e8e8;border-radius:12px;padding:1rem;margin-bottom:12px;}
+.bbox h3{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:10px;}
+.frow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #efefef;font-size:13px;}
+.frow:last-child{border-bottom:none;}
+.frow span{color:#666;}
+.frow strong{color:#1a1a1a;font-weight:600;}
+.fhi{background:rgba(232,0,13,.07);border-radius:6px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:8px;}
+.fhi span{color:#666;}
+.fhi strong{color:#e8000d;font-weight:600;}
+.fhi-total{background:#e8000d;border-radius:8px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:8px;}
+.fhi-total span{color:rgba(255,255,255,.85);}
+.fhi-total strong{color:#fff;font-weight:700;}
+.cli{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #efefef;font-size:13px;}
+.cli:last-child{border-bottom:none;}
+.cldot{width:7px;height:7px;min-width:7px;border-radius:50%;background:#e8000d;}
+.clname{color:#1a1a1a;font-weight:500;}
+.notebox{background:#f9f9f9;border-left:3px solid #e8000d;padding:9px 13px;border-radius:0 8px 8px 0;font-size:12px;color:#888;margin-top:10px;line-height:1.6;}
+.share-row{display:flex;gap:8px;margin-top:1rem;}
+.share-btn{flex:1;padding:11px 4px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;text-align:center;}
+.share-wa{background:#25d366;color:#fff;}
+.share-copy{background:#fff;border:1px solid #ddd;color:#1a1a1a;}
+.share-pdf{background:#e8000d;color:#fff;}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#222;color:#fff;font-size:13px;padding:9px 20px;border-radius:22px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;}
+.footer-note{font-size:11px;color:#aaa;text-align:center;margin-top:14px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-bar">
+    <div class="logo-pill">BERGER</div>
+    <div class="logo-sub">Dealer Conversion Pitch Builder</div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login-view">
+    <div class="card">
+      <div class="lock-icon">&#128274;</div>
+      <div class="login-title">Berger employees only</div>
+      <div class="login-sub">Enter your official Berger email address to access the pitch builder.</div>
+      <div class="field"><label>Berger email address</label><input type="email" id="login-email" placeholder="yourname@bergerindia.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="field"><label>Your full name</label><input type="text" id="login-name" placeholder="e.g. Rahul Sharma" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="err" id="login-err">Please enter a valid Berger email address (must end in @bergerindia.com)</div>
+      <button class="btn-red" onclick="doLogin()">Access pitch builder</button>
+    </div>
+    <p class="footer-note">Restricted to Berger Paints employees only.<br>For access issues, contact your territory manager.</p>
+  </div>
+
+  <!-- APP -->
+  <div id="app-view" style="display:none;">
+    <div class="user-bar">
+      <div><div class="user-name" id="udname">&#8212;</div><div class="user-info" id="udemail">&#8212;</div></div>
+      <button class="logout-btn" onclick="doLogout()">Log out</button>
+    </div>
+
+    <!-- FORM -->
+    <div id="form-view">
+      <div class="form-title">Build your pitch proposal</div>
+      <div class="form-sub">Select dealer category and fill details to generate a personalised Berger pitch.</div>
+      <div class="slabel">Dealer category</div>
+      <div class="mode-selector">
+        <button class="mode-btn active" id="mode-adc" onclick="setMode('adc')">ADC dealer<br><span style="font-size:10px;font-weight:400;">(Cement / Tile / Steel)</span></button>
+        <button class="mode-btn" id="mode-comp" onclick="setMode('comp')">Competition paint dealer<br><span style="font-size:10px;font-weight:400;">(Asian / Nerolac / Akzo / Opus)</span></button>
+      </div>
+
+      <!-- ADC FIELDS -->
+      <div id="adc-fields">
+        <div class="slabel">Dealer profile</div>
+        <div class="field"><label>Dealer / firm name</label><input type="text" id="dname" placeholder="e.g. Ramesh Building Materials"></div>
+        <div class="row2">
+          <div class="field"><label>Dealer type</label>
+            <select id="dtype" onchange="updateVolLabel()">
+              <option value="cement">Cement dealer</option>
+              <option value="tile">Tile dealer</option>
+              <option value="steel">Steel dealer</option>
+            </select>
+          </div>
+          <div class="field"><label>City / town</label><input type="text" id="dcity" placeholder="e.g. Pune"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Store size</label>
+            <select id="dsize">
+              <option value="Small">Small (&lt;500 sqft)</option>
+              <option value="Medium" selected>Medium (500-1500 sqft)</option>
+              <option value="Large">Large (&gt;1500 sqft)</option>
+            </select>
+          </div>
+          <div class="field"><label>Location tier</label>
+            <select id="dtier">
+              <option value="Metro">Metro</option>
+              <option value="Tier 2" selected>Tier 2</option>
+              <option value="Tier 3 / Rural">Tier 3 / Rural</option>
+            </select>
+          </div>
+        </div>
+        <div class="slabel">Sales &amp; footfall data</div>
+        <div class="row2">
+          <div class="field"><label id="vol-label">Monthly cement sales (tons)</label><input type="number" id="vol" placeholder="e.g. 100" min="0"></div>
+          <div class="field"><label>Daily footfall (customers/day)</label><input type="number" id="footfall" placeholder="e.g. 40" min="0"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Monthly turnover (Rs lakh)</label><input type="number" id="turnover" placeholder="e.g. 15" min="0" step="0.1"></div>
+          <div class="field"><label>Existing product mix</label>
+            <select id="pmix">
+              <option value="Single category">Single category</option>
+              <option value="2 categories" selected>2 categories</option>
+              <option value="3+ categories">3+ categories</option>
+              <option value="Full building materials">Full building materials</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-red" onclick="calculateADC()">Generate pitch proposal</button>
+      </div>
+
+      <!-- COMP FIELDS -->
+      <div id="comp-fields" style="display:none;">
+        <div class="slabel">Dealer profile</div>
+        <div class="field"><label>Dealer / firm name</label><input type="text" id="cname" placeholder="e.g. Sharma Paints &amp; Hardware"></div>
+        <div class="row2">
+          <div class="field"><label>Current paint brand</label>
+            <select id="cbrand">
+              <option value="asian">Asian Paints</option>
+              <option value="nerolac">Nerolac</option>
+              <option value="akzo">Akzo Nobel (Dulux)</option>
+              <option value="opus">Opus (Birla)</option>
+            </select>
+          </div>
+          <div class="field"><label>City / town</label><input type="text" id="ccity" placeholder="e.g. Pune"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Monthly turnover (Rs lakh)</label><input type="number" id="cturnover" placeholder="e.g. 20" min="0" step="0.1"></div>
+          <div class="field"><label>Location tier</label>
+            <select id="ctier">
+              <option value="Metro">Metro</option>
+              <option value="Tier 2" selected>Tier 2</option>
+              <option value="Tier 3 / Rural">Tier 3 / Rural</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-red" onclick="calculateComp()">Generate pitch proposal</button>
+      </div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div id="output" style="display:none;">
+      <div class="dheader">
+        <div class="dname" id="out-name">&#8212;</div>
+        <div class="dmeta" id="out-meta">&#8212;</div>
+      </div>
+
+      <!-- ADC TABS -->
+      <div id="tabs-adc" class="tabs">
+        <button class="tab active" onclick="sw('potential',this,'adc')">Potential</button>
+        <button class="tab" onclick="sw('pitch',this,'adc')">Your pitch</button>
+        <button class="tab" onclick="sw('berger-adc',this,'adc')">Why Berger</button>
+        <button class="tab" onclick="sw('backend',this,'adc')">Workings</button>
+      </div>
+      <!-- COMP TABS -->
+      <div id="tabs-comp" class="tabs" style="display:none;">
+        <button class="tab active" onclick="sw('comp-pitch',this,'comp')">Their challenges</button>
+        <button class="tab" onclick="sw('berger-comp',this,'comp')">Why Berger</button>
+      </div>
+
+      <!-- ADC PANES -->
+      <div class="pane active" id="pane-potential">
+        <div class="grid2">
+          <div class="mccard"><div class="mclabel" id="vol-ml">Cement sold/month</div><div class="mcval" id="m-vol">&#8212;</div><div class="mcsub" id="m-volu">tons</div></div>
+          <div class="mccard"><div class="mclabel">Carpet area (est.)</div><div class="mcval" id="m-sqft">&#8212;</div><div class="mcsub">sq ft / month</div></div>
+        </div>
+        <div class="potcard"><div class="pottitle">New construction sites - paint potential</div><div class="potval" id="m-np">&#8212;</div><div class="potnote" id="m-npn">&#8212;</div></div>
+        <div class="potcard"><div class="pottitle">Repainting market potential</div><div class="potval" id="m-rp">&#8212;</div><div class="potnote">70% of new construction potential - existing buildings in dealer's market needing repaint</div></div>
+        <div class="totalcard"><div class="totallabel">Total paint business potential / month</div><div class="totalval" id="m-tot">&#8212;</div><div class="totalnote">New construction + repainting combined</div></div>
+        <div class="anncard"><div class="annlabel">Annual paint business opportunity</div><div class="annval" id="m-ann">&#8212;</div><div class="annnote">Monthly total x 12 months</div></div>
+        <div class="slabel">Products covered in Rs 52/sq ft</div>
+        <div class="tag-row"><span class="tag">Interior emulsion</span><span class="tag">Exterior paint</span><span class="tag">Wall putty</span><span class="tag">Terrace waterproofing</span><span class="tag">Bathroom waterproofing</span><span class="tag">Tile adhesive</span><span class="tag">Tile grout</span></div>
+      </div>
+
+      <div class="pane" id="pane-pitch"><div id="pitch-content"></div></div>
+
+      <div class="pane" id="pane-berger-adc" id="pane-berger-adc"></div>
+
+      <div class="pane" id="pane-backend">
+        <div class="bbox"><h3 id="be-t1">Step 1 - Volume to carpet area</h3>
+          <div class="frow"><span>Industry yield</span><strong id="be-y">&#8212;</strong></div>
+          <div class="frow"><span>Midpoint used</span><strong id="be-m">&#8212;</strong></div>
+          <div class="frow"><span>Monthly volume entered</span><strong id="be-v">&#8212;</strong></div>
+          <div class="fhi"><span>Estimated carpet area / month</span><strong id="be-c">&#8212;</strong></div>
+        </div>
+        <div class="bbox"><h3>Step 2 - Products included in Rs 52/sq ft</h3>
+          <div style="margin-top:6px;">
+            <div class="cli"><div class="cldot"></div><div class="clname">Wall putty</div></div>
+            <div class="cli"><div class="cldot"></div><div class="clname">Interior emulsion paint</div></div>
+            <div class="cli"><div class="cldot"></div><div class="clname">Exterior paint</div></div>
+            <div class="cli"><div class="cldot"></div><div class="clname">Terrace waterproofing</div></div>
+            <div class="cli"><div class="cldot"></div><div class="clname">Bathroom waterproofing</div></div>
+            <div class="cli"><div class="cldot"></div><div class="clname">Tile adhesive</div></div>
+            <div class="cli"><div class="cldot"></div><div class="clname">Tile grout</div></div>
+          </div>
+          <div class="fhi-total"><span>All-in rate per carpet sq ft</span><strong>Rs 52</strong></div>
+        </div>
+        <div class="bbox"><h3>Step 3 - New construction paint potential</h3>
+          <div class="frow"><span>Carpet area / month</span><strong id="be-c2">&#8212;</strong></div>
+          <div class="frow"><span>Rate applied</span><strong>Rs 52 per carpet sq ft</strong></div>
+          <div class="fhi"><span>New construction potential</span><strong id="be-np">&#8212;</strong></div>
+        </div>
+        <div class="bbox"><h3>Step 4 - Repainting potential</h3>
+          <div class="frow"><span>Basis</span><strong>Existing buildings in market</strong></div>
+          <div class="frow"><span>Repainting cycle</span><strong>Every 5-7 years</strong></div>
+          <div class="frow"><span>Multiplier applied</span><strong>70% of new construction value</strong></div>
+          <div class="frow"><span>New construction potential</span><strong id="be-nr">&#8212;</strong></div>
+          <div class="fhi"><span>Repainting potential</span><strong id="be-rp">&#8212;</strong></div>
+        </div>
+        <div class="bbox"><h3>Step 5 - Total summary</h3>
+          <div class="frow"><span>New construction potential</span><strong id="be-n2">&#8212;</strong></div>
+          <div class="frow"><span>Repainting potential</span><strong id="be-r2">&#8212;</strong></div>
+          <div class="fhi"><span>Monthly total</span><strong id="be-tot">&#8212;</strong></div>
+          <div class="fhi" style="margin-top:6px;"><span>Annual opportunity (x12)</span><strong id="be-ann">&#8212;</strong></div>
+        </div>
+        <div class="notebox">Calculations based on standard building material industry ratios and Berger pricing benchmarks. Actual potential may vary by market and product mix.</div>
+      </div>
+
+      <!-- COMP PANES -->
+      <div class="pane" id="pane-comp-pitch"><div id="comp-pitch-content"></div></div>
+      <div class="pane" id="pane-berger-comp"></div>
+
+      <div class="share-row">
+        <button class="share-btn share-wa" onclick="shareWA()">WhatsApp</button>
+        <button class="share-btn share-copy" onclick="copyTxt()">Copy text</button>
+        <button class="share-btn share-pdf" onclick="savePDF()">Save PDF</button>
+      </div>
+      <button class="btn-outline" onclick="goBack()">&#8592; Edit dealer details</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var G={};
+var MODE='adc';
+
+var WHY_BERGER_HTML=`
+<div class="slabel">Berger at a glance</div>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-num">100+</div><div class="stat-label">Years of legacy in India</div><div class="stat-src">*bergerpaints.com</div></div>
+  <div class="stat-card"><div class="stat-num">#2</div><div class="stat-label">Largest paint company in India</div><div class="stat-src">*bergerpaints.com</div></div>
+  <div class="stat-card"><div class="stat-num">#4</div><div class="stat-label">Largest in Asia</div><div class="stat-src">*bergerpaints.com</div></div>
+  <div class="stat-card"><div class="stat-num">#7</div><div class="stat-label">Decorative paints globally</div><div class="stat-src">*bergerpaints.com</div></div>
+  <div class="stat-card"><div class="stat-num">#3</div><div class="stat-label">Construction chemicals in India</div><div class="stat-src">*bergerpaints.com</div></div>
+  <div class="stat-card"><div class="stat-num">CAGR+</div><div class="stat-label">Consistent positive growth YoY</div><div class="stat-src">*Berger annual reports</div></div>
+</div>
+<div class="slabel">Berger advantage</div>
+<div class="bitem"><div class="bicon">&#8377;</div><div><div class="btitle">Among the highest dealer margins in the industry</div><div class="bdesc">Berger offers significantly higher dealer margins than the industry average, with aggressive seasonal trade schemes to further boost your ROI.</div></div></div>
+<div class="bitem"><div class="bicon">&#128197;</div><div><div class="btitle">21-day credit line - best in industry</div><div class="bdesc">Berger extends up to 21 days credit - significantly better than the competition. This improves your working capital cycle and substantially increases return on investment.</div></div></div>
+<div class="bitem"><div class="bicon">&#9733;</div><div><div class="btitle">Most innovative paint company in India</div><div class="bdesc">Pioneer in Easy Clean (stain-resistant), Anti Dust technology, PU Enamel, and Express Painting services - near-zero competition in these categories.</div><div class="bsrc">*bergerpaints.com product portfolio</div></div></div>
+<div class="bitem"><div class="bicon">&#9646;</div><div><div class="btitle">Colour World tinting machine</div><div class="bdesc">Installed by Berger at your store - attracts walk-ins, enables colour visualisation. Comes with a refund scheme (confirm eligibility with your Berger manager).</div></div></div>
+<div class="bitem"><div class="bicon">&#9881;</div><div><div class="btitle">Express Painting service</div><div class="bdesc">Refer customers to Berger's tech-enabled painting service and earn referral income - zero operational effort from your side.</div></div></div>
+<div class="bitem"><div class="bicon">&#9670;</div><div><div class="btitle">Dedicated field support team</div><div class="bdesc">Exclusive Wood Coating Officers, Project Officers, and Influencer Management Officers deployed locally to generate demand at your counter every day.</div></div></div>
+<div class="slabel">Industry-benchmark loyalty programs</div>
+<div class="prog-item"><div class="prog-name">Lift &amp; Win</div><div class="prog-for">For painters &amp; contractors</div><div class="prog-desc">Rewards on-ground applicators - driving strong pull-through demand at your counter.</div></div>
+<div class="prog-item"><div class="prog-name">Inspiration Club</div><div class="prog-for">For architects, engineers &amp; interior designers</div><div class="prog-desc">Premium influencer program building specification preference among top purchase decision-makers.</div></div>
+<div class="prog-item"><div class="prog-name">Insignia Club</div><div class="prog-for">For wood applicators</div><div class="prog-desc">Exclusive loyalty benefits supporting Berger's leadership in the premium wood finish segment.</div></div>
+<div class="prog-item"><div class="prog-name">Legend Circle</div><div class="prog-for">For waterproofing contractors</div><div class="prog-desc">India's only structured loyalty program dedicated to waterproofing specialists.</div></div>
+`;
+
+var ADC_PITCH={
+  cement:{
+    pains:[
+      {t:"Margin squeeze from Ultratech / Opus",d:"Aditya Birla's entry into paints (Opus) means Ultratech cement dealers can now cut cement prices and recover profits through paint. Non-Ultratech dealers lose this competitive battle without a paint line of their own."},
+      {t:"Cement is a one-time purchase per project",d:"A builder buys cement once during construction - that is it. You invest in the relationship but transaction frequency stays permanently low with no natural repeat purchase."},
+      {t:"Cement margins shrinking industry-wide",d:"Raw material costs and competitive pricing are squeezing dealer margins year on year. A high-margin product add-on is no longer optional - it is essential for business survival."},
+      {t:"Single-product vulnerability",d:"Your entire revenue depends on the construction cycle. Any slowdown in new builds hits you directly and immediately with no buffer."}
+    ],
+    solutions:[
+      {t:"Your cement buyers are guaranteed paint buyers",d:"Every builder and homeowner who buys cement from you will paint that structure. You already have the relationship - Berger converts it into a recurring revenue stream at no new acquisition cost."},
+      {t:"Paint = recurring income, cement = one-time",d:"Paints are repurchased every 5-7 years per property. Adding paint turns your one-time cement buyers into customers who return to your counter repeatedly - forever."},
+      {t:"Beat Opus with stronger Berger economics",d:"Berger offers stronger dealer margins and a 21-day credit line. Match any cement price cut and recover it entirely through Berger paint margins."},
+      {t:"Capture your customer's full wallet share",d:"Your customer buys cement from you and paint elsewhere. With Berger, you capture both transactions - significantly more revenue from the same customer with zero new acquisition cost."}
+    ]
+  },
+  tile:{
+    pains:[
+      {t:"Tiles are a one-time purchase",d:"A customer tiles their home once and may not return for years. Revenue per customer lifetime is limited and repurchase frequency is structurally low."},
+      {t:"Highly price-sensitive, crowded market",d:"The tile market is flooded at every price point. Margins are under pressure and customer loyalty is weak - price becomes the only differentiator."},
+      {t:"Limited cross-sell options within tiles",d:"Grout and adhesives exist, but they do not meaningfully increase basket size or bring customers back more frequently to your counter."},
+      {t:"High inventory cost, slow turnover",d:"Tile stocking requires significant floor space and working capital, with slow inventory turns compared to fast-moving paint products."}
+    ],
+    solutions:[
+      {t:"Tile buyers always paint - right after tiling",d:"The construction sequence guarantees it: tiles go down, walls get painted. Every tile customer is an imminent paint buyer. You are already perfectly positioned to capture that sale."},
+      {t:"Paint repurchases keep customers returning",d:"Unlike tiles, paint is refreshed every 5-7 years. A customer converted today returns to your counter repeatedly - building a recurring base tiles alone can never create."},
+      {t:"Increase basket size from every tile transaction",d:"Add a Berger recommendation to every tile sale - interior emulsion, putty, waterproofing. Average transaction value goes up immediately with zero new acquisition cost."},
+      {t:"Space-efficient, fast-moving revenue",d:"A Berger counter with Colour World tinting machine takes minimal floor space, turns inventory fast, and generates higher margin per square foot than tiles."}
+    ]
+  },
+  steel:{
+    pains:[
+      {t:"Steel is a commodity with razor-thin margins",d:"Price discovery is instant and customers switch suppliers for marginal cost differences. Competing on steel price alone is a race to the bottom."},
+      {t:"One transaction per project",d:"A builder purchases steel once at the start of construction - one transaction, then gone. You bear the full relationship cost for very low transaction frequency."},
+      {t:"Dependent on macro construction cycles",d:"Your revenue is tied to infrastructure policy, interest rates, and real estate cycles. Any slowdown hits your numbers hard and immediately."},
+      {t:"Concentration risk from large buyers",d:"A few large accounts dominate your revenue. Losing even one creates a disproportionate impact on monthly performance."}
+    ],
+    solutions:[
+      {t:"Steel buyers are the most guaranteed paint buyers",d:"Foundation to steel to brickwork to plaster to paint. Your customers are at the very start of that journey. Berger lets you follow them all the way to profitable completion."},
+      {t:"Paint is the recurring business steel can never be",d:"Steel sells once per project. Paint sells at completion and again every 5-7 years. Berger transforms one-time buyers into a permanent, predictable recurring revenue stream."},
+      {t:"Hedge against the construction cycle",d:"When large infrastructure slows, residential repainting continues unaffected. Paint provides counter-cyclical income that stabilises your business when steel demand dips."},
+      {t:"Turn project relationships into lifetime accounts",d:"Your builder and contractor relationships are your most valuable asset. Berger lets you serve them through the entire project lifecycle - not just the steel phase."}
+    ]
+  }
+};
+
+var COMP={
+  asian:{
+    label:"Asian Paints",
+    pains:[
+      {t:"Exclusivity trap - too many dealers, too little margin",d:"Asian Paints appoints multiple dealers in the same geography, creating direct price competition within its own network. You are forced to undercut fellow dealers just to survive - destroying margins for everyone in your market."},
+      {t:"Tight credit cycle restricts your working capital",d:"Asian Paints operates on one of the shortest credit cycles in the industry - significantly restricting your working capital and limiting the volume you can hold and the business you can grow."},
+      {t:"Premium card benefits locked behind Rs 250 lakh threshold",d:"Top-tier dealer card benefits and incentive programs are accessible only beyond Rs 250 lakh in business - making meaningful rewards out of reach for most mid-size dealers no matter how hard they work."},
+      {t:"Product exclusivity reserved only for the very largest",d:"Special product access and exclusivity arrangements go only to the biggest dealers. Mid-size dealers operate with no competitive differentiation - you are just another counter on the street."},
+      {t:"Secondary sales support is inconsistent",d:"On-ground secondary activities - painter meets, contractor engagement, local demand generation - are inconsistent and insufficient. Your counter is largely left to generate its own demand."}
+    ],
+    solutions:[
+      {t:"Berger card benefits accessible from Rs 70 lakh",d:"Berger's dealer incentive programs kick in from Rs 70 lakh - a fraction of the competition's threshold. You start earning meaningful rewards at your current scale of business, not some distant future milestone."},
+      {t:"21-day credit - best working capital in the industry",d:"Berger extends up to 21 days credit versus the shorter cycles offered by the competition. This directly improves cash flow, allows you to stock more, and generates measurably higher ROI on every rupee invested."},
+      {t:"No dealer disparity - equal opportunity for every partner",d:"At Berger, every dealer irrespective of size gets equal opportunity to grow, access products, and serve customers. No artificial hierarchy that benefits only the largest accounts at everyone else's expense."},
+      {t:"Highest spender on painter and contractor programs",d:"Berger is the highest spender on painter incentives in the industry - DBT payouts, Lift and Win sell-outs, and dedicated contractor programs that generate real secondary demand at your counter every month."},
+      {t:"Full secondary sales ecosystem at your doorstep",d:"Berger deploys dedicated BD officers, retail project teams, WC specialists, and IDEA officers locally - turning your counter into an active demand engine, not just a stocking point."}
+    ]
+  },
+  nerolac:{
+    label:"Nerolac",
+    pains:[
+      {t:"Painter investment is falling behind the market",d:"The paint industry runs on painter and contractor loyalty. Nerolac has consistently underinvested in painter incentive programs - weakening secondary demand pull at your counter compared to better-supported brands."},
+      {t:"Late to innovation - products and services lag the market",d:"Nerolac has been a late entrant into construction chemicals, wood coatings, and tech-enabled painting services. This leaves your counter without the high-demand, high-margin products that builders and homeowners increasingly ask for."},
+      {t:"Weak waterproofing presence - a costly gap",d:"Waterproofing is one of the fastest-growing and most profitable segments in building solutions. Nerolac's late entry means weak brand recognition here - translating directly into lost sales whenever customers ask for waterproofing by name."},
+      {t:"Profit visibility and dealer confidence are eroding",d:"Inconsistent trade margins and the absence of a structured, rewarding dealer program are causing channel partners to look elsewhere. Long-term dealer confidence in the brand is under sustained pressure."}
+    ],
+    solutions:[
+      {t:"Berger is the paint industry's innovation leader",d:"Berger leads in product innovation - Easy Clean stain-resistant paint, Anti Dust technology, PU Enamel, Elasto waterproofing, and Express Painting services. These are high-demand products that customers request by name, generating pull without push."},
+      {t:"India's strongest painter and contractor ecosystem",d:"Berger is the highest spender on painter DBT and sell-out programs in the industry. Lift and Win and dedicated contractor programs generate consistent secondary demand pull - turning painters into your most powerful sales force."},
+      {t:"Complete waterproofing range with strong brand recall",d:"SOP, Elasto, Weathercoat, Waterproof Putty - Berger's waterproofing portfolio is wide, well-established, and highly trusted by contractors. You will convert every waterproofing enquiry into a confirmed sale from day one."},
+      {t:"Full-service business development support",d:"Berger provides dedicated BD teams, retail project officers, ProLinks, WC teams, IDEA officers, and training programmes - a complete growth ecosystem that creates real competitive advantage at your counter."}
+    ]
+  },
+  akzo:{
+    label:"Akzo Nobel (Dulux)",
+    pains:[
+      {t:"Akzo is strategically retreating from India",d:"Akzo Nobel has been progressively reducing commitment to the Indian decorative paints market. For a dealer, this is the highest-risk situation possible - being left holding stock, relationships, and a brand whose parent company may exit the market."},
+      {t:"Your business dignity is at stake",d:"Many Akzo dealers operate as sub-dealers or retailers rather than direct channel partners, creating structural uncertainty about your standing, your negotiating position, and your long-term relationship with the company."},
+      {t:"Dulux pricing is too high - you are losing customers at the counter",d:"Dulux products are priced significantly above the market operating prices of comparable products from other brands. Every high-priced quotation is a customer who walks out and buys elsewhere - costing you both the sale and the relationship."},
+      {t:"Incomplete waterproofing range - a fast-growing gap",d:"Akzo Nobel has a limited and uncompetitive presence in the waterproofing segment. This is a high-demand, high-margin category your customers increasingly prioritise - and one where you currently have nothing strong to offer."},
+      {t:"Poor secondary support is pushing contractors away",d:"Infrequent shop meets and inconsistent painter engagement are causing contractors and painters to migrate to better-supported brands - taking secondary demand and loyalty with them, away from your counter."}
+    ],
+    solutions:[
+      {t:"Come, grow with India's fastest-growing paint company",d:"Berger is India's second-largest paint company with committed, long-term investment in India - including Rs 3000 crore+ in fresh capacity expansion and renovation. Unlike Akzo, Berger is accelerating its India growth, not managing an exit.*"},
+      {t:"Full business dignity - a direct, respected dealer partnership",d:"At Berger, you are a direct dealer partner with full support, transparent channel structure, and clear growth pathways. No ambiguity about your role, your margins, or your standing within the Berger family."},
+      {t:"Dealer margins among the best in the industry",d:"Berger dealer gross margins significantly outperform the industry average - and are far superior to what Dulux's premium pricing actually delivers after counter-level discounting eats into your profits."},
+      {t:"Complete waterproofing portfolio - high demand, high margin",d:"SOP, Elasto, Weathercoat, Waterproof Putty - Berger's waterproofing range is comprehensive, market-proven, and strongly recalled by contractors. You will fulfil every waterproofing requirement your customers bring without sending them elsewhere."},
+      {t:"Best secondary sales ecosystem in the industry",d:"Dedicated BD officers, retail project teams, IDEA officers, painter DBT programs, and Lift and Win sell-outs - Berger's on-ground support generates real, measurable demand at your counter every single month."}
+    ]
+  },
+  opus:{
+    label:"Opus (Birla)",
+    pains:[
+      {t:"No brand pull - every sale requires maximum effort",d:"Opus has no established brand recall at painter or consumer level. You are in a pure push-sale model - spending significant time and energy convincing each customer, while dealers of established brands fulfil demand that already exists."},
+      {t:"Decent margin percentage, but turnover remains critically low",d:"A good margin rate means nothing when the underlying turnover is insufficient to generate real profit. Opus's limited brand recognition prevents you from building the volume that makes margins translate into wealth."},
+      {t:"Minimal dealer-level activity - you are being bypassed",d:"Opus conducts few shop meets at dealer level. They engage painters directly through town meetings - bypassing the dealer. This creates a real long-term risk: Opus building direct painter loyalty that flows around your counter, not through it."},
+      {t:"Incomplete waterproofing range - a significant lost opportunity",d:"Opus does not have a comprehensive waterproofing solution. This is among the fastest-growing and highest-margin categories in building products - and currently, your customers have to go elsewhere for it."},
+      {t:"Predominantly economy products - margins stay permanently thin",d:"The bulk of actual Opus sales fall in economy emulsion and primer - the lowest-margin segment of any paint portfolio. Premium product pull and the margins that come with it simply do not exist yet in the Opus range."}
+    ],
+    solutions:[
+      {t:"Berger has 8-10 power brands with proven national pull",d:"Unlike Opus, Berger carries 8-10 established power brands with strong recall across India - WeatherCoat, Easy Clean, Elasto, Breatheasy, WoodKeeper and more. Customers walk in and ask for them by name. That is pull, not push.*"},
+      {t:"Berger dealers achieve over 50% ROI - volume plus margin",d:"Berger dealers on average earn more than 50% ROI - the combination of strong margins and high turnover that generates real wealth. A high margin percentage on low turnover is a number, not a business.*"},
+      {t:"Highest spender on painter demand generation in India",d:"Berger invests approximately 6% of revenue in painter activity and secondary support - the highest in the industry. Regular shop meets, DBT payouts, and Lift and Win sell-outs build consistent daily sales at your counter.*"},
+      {t:"Complete, trusted waterproofing portfolio",d:"SOP, Elasto, Weathercoat, Waterproof Putty - Berger's waterproofing range is extensive, market-proven, and in high demand. You will capture every waterproofing sale that Opus currently cannot fulfil for your customers."},
+      {t:"Innovative business models designed for channel growth",d:"Berger offers flexible channel formats - SIS, stores, distributor, organised wholesale - designed to match your business size and growth ambitions. Berger gives you options and a growth pathway, not a single rigid model.*"}
+    ]
+  }
+};
+
+function setMode(m){
+  MODE=m;
+  document.getElementById('mode-adc').classList.toggle('active',m==='adc');
+  document.getElementById('mode-comp').classList.toggle('active',m==='comp');
+  document.getElementById('adc-fields').style.display=m==='adc'?'block':'none';
+  document.getElementById('comp-fields').style.display=m==='comp'?'block':'none';
+}
+
+function doLogin(){
+  var e=document.getElementById('login-email').value.trim().toLowerCase();
+  var n=document.getElementById('login-name').value.trim();
+  var err=document.getElementById('login-err');
+  if(!e.endsWith('@bergerindia.com')||e.length<17){err.style.display='block';return;}
+  err.style.display='none';
+  var dn=n||e.split('@')[0];
+  document.getElementById('udname').textContent=dn;
+  document.getElementById('udemail').textContent=e;
+  G.officer=dn;G.email=e;
+  document.getElementById('login-view').style.display='none';
+  document.getElementById('app-view').style.display='block';
+}
+
+function doLogout(){
+  document.getElementById('login-email').value='';
+  document.getElementById('login-name').value='';
+  document.getElementById('app-view').style.display='none';
+  document.getElementById('output').style.display='none';
+  document.getElementById('form-view').style.display='block';
+  document.getElementById('login-view').style.display='block';
+}
+
+function updateVolLabel(){
+  var t=document.getElementById('dtype').value;
+  document.getElementById('vol-label').textContent={cement:'Monthly cement sales (tons)',tile:'Monthly tile sales (boxes)',steel:'Monthly steel sales (tons)'}[t];
+}
+
+function fL(n){return 'Rs '+parseFloat((n/100000).toFixed(2)).toLocaleString('en-IN')+' lakh';}
+function fS(n){return Math.round(n).toLocaleString('en-IN')+' sq ft';}
+
+function sw(id,btn,mode){
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active');});
+  var tbl=document.getElementById(mode==='comp'?'tabs-comp':'tabs-adc');
+  tbl.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('pane-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function goBack(){
+  document.getElementById('output').style.display='none';
+  document.getElementById('form-view').style.display='block';
+}
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2800);
+}
+
+function pitchHTML(dtype,data){
+  var lbl={cement:'cement dealer',tile:'tile dealer',steel:'steel dealer',asian:'Asian Paints dealer',nerolac:'Nerolac dealer',akzo:'Akzo Nobel (Dulux) dealer',opus:'Opus (Birla) dealer'};
+  var isComp=(dtype==='asian'||dtype==='nerolac'||dtype==='akzo'||dtype==='opus');
+  var painTitle=isComp?'What is holding you back as a '+lbl[dtype]:'Challenges you face as a '+lbl[dtype];
+  var solTitle=isComp?'Why switching to Berger changes everything':'How adding Berger paint solves this';
+  var h='<div class="pain-banner"><div class="pain-title">'+painTitle+'</div>';
+  data.pains.forEach(function(i){h+='<div class="pain-item"><div class="pdot"></div><div class="ptext"><strong>'+i.t+'</strong><br>'+i.d+'</div></div>';});
+  h+='</div><div class="solution-banner"><div class="solution-title">'+solTitle+'</div>';
+  data.solutions.forEach(function(i){h+='<div class="solution-item"><div class="sdot"></div><div class="stext"><strong>'+i.t+'</strong><br>'+i.d+'</div></div>';});
+  h+='</div>';
+  if(isComp) h+='<div class="notebox">*Source: Berger Paints corporate communications and annual reports. Individual dealer outcomes may vary.</div>';
+  return h;
+}
+
+function resetOutput(mode){
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('tabs-adc').style.display=mode==='adc'?'flex':'none';
+  document.getElementById('tabs-comp').style.display=mode==='comp'?'flex':'none';
+  document.getElementById('tabs-adc').querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tabs-comp').querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  if(mode==='adc'){
+    document.getElementById('pane-potential').classList.add('active');
+    document.getElementById('tabs-adc').querySelectorAll('.tab')[0].classList.add('active');
+  } else {
+    document.getElementById('pane-comp-pitch').classList.add('active');
+    document.getElementById('tabs-comp').querySelectorAll('.tab')[0].classList.add('active');
+  }
+}
+
+function calculateADC(){
+  var name=document.getElementById('dname').value.trim()||'Unnamed Dealer';
+  var dtype=document.getElementById('dtype').value;
+  var city=document.getElementById('dcity').value.trim()||'--';
+  var tier=document.getElementById('dtier').value;
+  var size=document.getElementById('dsize').value;
+  var vol=parseFloat(document.getElementById('vol').value)||0;
+  var ff=parseFloat(document.getElementById('footfall').value)||0;
+  var trn=parseFloat(document.getElementById('turnover').value)||0;
+  var pmix=document.getElementById('pmix').value;
+  var carpet,vunit,vml,beY,beM,npn;
+  if(dtype==='cement'){carpet=vol*65;vunit='tons/month';vml='Cement sold/month';beY='1 ton = 60-70 sq ft';beM='65 sq ft per ton (midpoint)';npn=Math.round(vol)+' tons x 65 sq ft x Rs 52/sq ft';document.getElementById('be-t1').textContent='Step 1 - Cement volume to carpet area';}
+  else if(dtype==='tile'){carpet=vol*16;vunit='boxes/month';vml='Tiles sold/month';beY='1 box = 16 sq ft';beM='16 sq ft per box';npn=Math.round(vol)+' boxes x 16 sq ft x Rs 52/sq ft';document.getElementById('be-t1').textContent='Step 1 - Tile volume to carpet area';}
+  else{carpet=vol*250;vunit='tons/month';vml='Steel sold/month';beY='1 ton = 250 sq ft';beM='250 sq ft per ton';npn=Math.round(vol)+' tons x 250 sq ft x Rs 52/sq ft';document.getElementById('be-t1').textContent='Step 1 - Steel volume to carpet area';}
+  var np=carpet*52,rp=np*.70,tot=np+rp,ann=tot*12;
+  G=Object.assign(G,{name,city,dtype,tier,size,vol,carpet,np,rp,tot,ann});
+  var dl={cement:'Cement dealer',tile:'Tile dealer',steel:'Steel dealer'}[dtype];
+  document.getElementById('out-name').textContent=name;
+  document.getElementById('out-meta').innerHTML=dl+' &nbsp;&middot;&nbsp; '+city+' &nbsp;&middot;&nbsp; '+tier+' &nbsp;&middot;&nbsp; '+size+' store<br>Turnover: Rs '+trn.toFixed(1)+' lakh/mo &nbsp;&middot;&nbsp; Footfall: '+Math.round(ff)+'/day &nbsp;&middot;&nbsp; Mix: '+pmix+'<br>Pitch by: '+G.officer;
+  document.getElementById('vol-ml').textContent=vml;
+  document.getElementById('m-vol').textContent=Math.round(vol).toLocaleString('en-IN');
+  document.getElementById('m-volu').textContent=vunit;
+  document.getElementById('m-sqft').textContent=Math.round(carpet).toLocaleString('en-IN');
+  document.getElementById('m-np').textContent=fL(np);
+  document.getElementById('m-npn').textContent=npn;
+  document.getElementById('m-rp').textContent=fL(rp);
+  document.getElementById('m-tot').textContent=fL(tot);
+  document.getElementById('m-ann').textContent=fL(ann);
+  document.getElementById('be-y').textContent=beY;
+  document.getElementById('be-m').textContent=beM;
+  document.getElementById('be-v').textContent=Math.round(vol).toLocaleString('en-IN')+' '+vunit;
+  document.getElementById('be-c').textContent=fS(carpet);
+  document.getElementById('be-c2').textContent=fS(carpet);
+  document.getElementById('be-np').textContent=fL(np);
+  document.getElementById('be-nr').textContent=fL(np);
+  document.getElementById('be-rp').textContent=fL(rp);
+  document.getElementById('be-n2').textContent=fL(np);
+  document.getElementById('be-r2').textContent=fL(rp);
+  document.getElementById('be-tot').textContent=fL(tot);
+  document.getElementById('be-ann').textContent=fL(ann);
+  document.getElementById('pitch-content').innerHTML=pitchHTML(dtype,ADC_PITCH[dtype]);
+  document.getElementById('pane-berger-adc').innerHTML=WHY_BERGER_HTML;
+  document.getElementById('form-view').style.display='none';
+  document.getElementById('output').style.display='block';
+  resetOutput('adc');
+}
+
+function calculateComp(){
+  var cn=document.getElementById('cname').value.trim()||'Unnamed Dealer';
+  var cb=document.getElementById('cbrand').value;
+  var cc=document.getElementById('ccity').value.trim()||'--';
+  var ct=parseFloat(document.getElementById('cturnover').value)||0;
+  var ctr=document.getElementById('ctier').value;
+  G=Object.assign(G,{cn,cb,cc,ct,ctr});
+  var bl=COMP[cb].label;
+  document.getElementById('out-name').textContent=cn;
+  document.getElementById('out-meta').innerHTML='Current brand: '+bl+' &nbsp;&middot;&nbsp; '+cc+' &nbsp;&middot;&nbsp; '+ctr+'<br>Monthly turnover: Rs '+ct.toFixed(1)+' lakh &nbsp;&middot;&nbsp; Pitch by: '+G.officer;
+  document.getElementById('comp-pitch-content').innerHTML=pitchHTML(cb,COMP[cb]);
+  document.getElementById('pane-berger-comp').innerHTML=WHY_BERGER_HTML;
+  document.getElementById('form-view').style.display='none';
+  document.getElementById('output').style.display='block';
+  resetOutput('comp');
+}
+
+function buildShareTxt(){
+  if(MODE==='adc'){
+    var dl={cement:'Cement dealer',tile:'Tile dealer',steel:'Steel dealer'}[G.dtype];
+    return 'BERGER PAINTS - Dealer Pitch Proposal\nBy: '+G.officer+' ('+G.email+')\n\nDEALER: '+G.name+'\n'+dl+' | '+G.city+'\n\nPAINT POTENTIAL\nCarpet area/month: '+fS(G.carpet)+'\nNew construction: '+fL(G.np)+'/mo\nRepainting: '+fL(G.rp)+'/mo\nMonthly total: '+fL(G.tot)+'\nAnnual opportunity: '+fL(G.ann)+'\n\nWHY BERGER\n- 100+ yr legacy | #2 India | #4 Asia | #7 decorative globally\n- Highest dealer margins in industry\n- 21-day credit line\n- 8-10 power brands with proven market pull\n- Loyalty: Lift & Win | Inspiration Club | Insignia Club | Legend Circle\n\n*Stats: bergerpaints.com';
+  } else {
+    return 'BERGER PAINTS - Dealer Conversion Pitch\nBy: '+G.officer+' ('+G.email+')\n\nDEALER: '+G.cn+' | Current brand: '+COMP[G.cb].label+'\n'+G.cc+' | '+G.ctr+'\n\nWHY SWITCH TO BERGER\n- 100+ yr legacy | #2 India | #4 Asia | #7 decorative globally\n- Highest dealer margins in industry\n- 21-day credit line\n- 8-10 power brands with proven market pull\n- Berger is Indias highest spender on painter programs\n- Loyalty: Lift & Win | Inspiration Club | Insignia Club | Legend Circle\n\n*Stats: bergerpaints.com';
+  }
+}
+
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(buildShareTxt()),'_blank');}
+function copyTxt(){
+  var t=buildShareTxt();
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('Pitch copied to clipboard');});}
+  else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('Pitch copied to clipboard');}
+}
+function savePDF(){toast('Browser menu -> Print -> Save as PDF');}
+
+updateVolLabel();
+</script>
+</body>
+</html>
